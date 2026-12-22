@@ -22,11 +22,10 @@ export default defineConfig(async () => {
 				externalizeDeps: {
 					exclude: ["@overlayed/app"],
 				},
-				// Use rolldownOptions, not rollupOptions: Vite 8 translates user
-				// rollupOptions to rolldownOptions and then ignores rollupOptions,
-				// which drops electron-vite's default `external: ['electron']` and
-				// inlines the CJS electron launcher stub into the ESM bundle
-				// ("__dirname is not defined in ES module scope").
+				// Use rolldownOptions, not rollupOptions: Vite 8 ignores rollupOptions when
+				// both are set. electron-vite 6 already keeps electron external; it is
+				// repeated here because bundling electron's CJS launcher stub into the ESM
+				// output crashes at startup ("__dirname is not defined in ES module scope").
 				rolldownOptions: {
 					external: ["electron", /^electron\/.+/],
 					output: {
