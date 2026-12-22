@@ -44,6 +44,8 @@ export abstract class CoreWindow<TWindow extends BrowserWindow | RenderWindow = 
 	}
 
 	protected getNewBrowserWindow(options?: BrowserWindowConstructorOptions): TWindow {
+		// Windows are muted by default. To play audio, pass { muted: false } as the second argument
+		// (the same goes for createInGameWindow).
 		return overlay.windows.createWindow(options ?? {}) as TWindow;
 	}
 
