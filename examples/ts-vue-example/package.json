@@ -34,7 +34,7 @@
 		"electron": "44.3.0",
 		"electron-builder": "^26.15.3",
 		"electron-updater": "^6.8.9",
-		"electron-vite": "^5.0.0",
+		"electron-vite": "^6.0.0",
 		"prettier": "^3.9.9",
 		"tailwindcss": "^4.3.5",
 		"typescript": "^6.0.3",
